@@ -27,6 +27,17 @@ document.addEventListener('DOMContentLoaded', () => {
     setupIntersectionObserver();
 });
 
+// Hide preloader after page loads
+window.addEventListener('load', () => {
+    const preloader = document.getElementById('preloader');
+    if (preloader) {
+        preloader.classList.add('fade-out');
+        setTimeout(() => {
+            preloader.style.display = 'none';
+        }, 500);
+    }
+});
+
 // ============================================
 // NAVEGAÇÃO E MENU MOBILE
 // ============================================
