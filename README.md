@@ -18,7 +18,8 @@ Um portfólio moderno, responsivo e interativo criado com HTML5, CSS3 e JavaScri
 ```
 portfolio/
 ├── index.html                 # Página principal
-├── about.html                 # Página de sobre/experiência
+├── about/                     # Página de sobre/experiência
+│   └── index.html
 ├── contact.html               # Página de contato
 ├── README.md                  # Este arquivo
 ├── css/
@@ -63,7 +64,7 @@ Simplesmente abra o arquivo `index.html` em seu navegador preferido.
 #### Editar Informações Pessoais
 - Atualize nome e descrição em `index.html`
 - Modifique dados de contato em `contact.html`
-- Adicione sua experiência em `about.html`
+- Adicione sua experiência em `about/index.html`
 
 #### Adicionar Projetos
 Edite o array `projects` em `js/main.js`:
