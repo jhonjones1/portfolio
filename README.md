@@ -158,8 +158,9 @@ form.addEventListener('submit', async (e) => {
 
 Para dúvidas ou sugestões, entre em contato:
 
-- **Email**: seu.email@example.com
-- **LinkedIn**: [Seu Perfil](https://linkedin.com)
+- **Email**: jaopedroferreira302@gmail.com
+- **Telefone**: (41) 99677-5804
+- **LinkedIn**: [João Pedro Ferreira Oliveira](https://www.linkedin.com/in/joão-pedro-ferreira-oliveira-b5548a2b9)
 - **GitHub**: [Seu GitHub](https://github.com)
 
 ## 📄 Licença
