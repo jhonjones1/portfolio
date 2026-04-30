@@ -116,6 +116,14 @@ Edite as variáveis CSS em `css/style.css`:
 - Contadores animados
 - Scroll to top
 
+### contact.html
+- Formulário com campo de serviço desejado
+- Campos de orçamento e empresa
+- Captura de interesses do cliente
+- Painel de leads local com resumo por serviço
+- Exportação de leads em CSV
+- Armazenamento local em `localStorage` para revisão rápida
+
 ## ⚡ Otimizações
 
 - [ ] Minificar CSS e JS

@@ -479,13 +479,66 @@ body {
 }
 
 /* ============================================
-   SKILLS
+   SERVICES
    ============================================ */
 
-.skills {
+.services {
     padding: 5rem 0;
-    background: rgba(108, 99, 255, 0.02);
 }
+
+.services h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 3rem;
+    text-align: center;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.75rem;
+}
+
+.service-card {
+    background: var(--surface);
+    padding: 2rem;
+    border-radius: var(--rl);
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.service-card:hover {
+    border-color: var(--accent3);
+    background: var(--surface2);
+    transform: translateY(-4px);
+}
+
+.service-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: rgba(108, 99, 255, 0.15);
+    color: var(--accent2);
+    font-size: 1.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.service-card h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.25rem;
+    color: var(--text);
+}
+
+.service-card p {
+    color: var(--text2);
+    line-height: 1.8;
+}
+
+/* ============================================
 
 .skills h2 {
     font-family: 'Syne', sans-serif;
