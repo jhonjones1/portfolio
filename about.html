@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Conheça minha trajetória e experiência como desenvolvedor Full Stack">
+    <title>Sobre Mim — Dev Full Stack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <style>
+        /* Estilos específicos da página sobre */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: var(--border);
+            top: 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: 0;
+            margin-right: auto;
+            width: 45%;
+            text-align: right;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 0;
+            width: 45%;
+            text-align: left;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            transform: translateX(-50%);
+            width: 16px;
+            height: 16px;
+            background: var(--accent);
+            border: 3px solid var(--bg);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: var(--rl);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            border-color: var(--accent3);
+            background: var(--surface2);
+        }
+
+        .timeline-content h3 {
+            color: var(--accent2);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-content .date {
+            color: var(--text3);
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .timeline-content p {
+            color: var(--text2);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .experience-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .experience-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: var(--rl);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .experience-card:hover {
+            border-color: var(--accent3);
+            background: var(--surface2);
+            transform: translateY(-4px);
+        }
+
+        .experience-card h3 {
+            color: var(--accent2);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .experience-card ul {
+            list-style: none;
+        }
+
+        .experience-card li {
+            color: var(--text2);
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .experience-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 60px;
+                margin-right: 0;
+                width: calc(100% - 60px);
+                text-align: left;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVEGAÇÃO -->
+    <nav class="navbar">
+        <a href="./index.html" class="nav-logo">DevStack</a>
+        <ul class="nav-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./index.html#projects">Projetos</a></li>
+            <li><a href="./index.html#about">Sobre</a></li>
+            <li><a href="#" class="active">Experiência</a></li>
+            <li><a href="./contact.html" class="btn-primary">Contato</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main style="padding-top: 5rem;">
+        <section class="about" style="padding: 3rem 0;">
+            <div class="container">
+                <h1 style="font-family: 'Syne', sans-serif; font-size: 2.5rem; margin-bottom: 1rem;">Minha Trajetória</h1>
+                <p style="color: var(--text2); font-size: 1.1rem; max-width: 700px;">
+                    Sou um desenvolvedor apaixonado por transformar ideias em realidade digital. Com mais de 5 anos de experiência, 
+                    acumulei conhecimento em diferentes tecnologias e enfrentei desafios que me moldaram como profissional.
+                </p>
+            </div>
+        </section>
+
+        <!-- TIMELINE DE EXPERIÊNCIA -->
+        <section style="padding: 3rem 0;">
+            <div class="container">
+                <h2 style="font-family: 'Syne', sans-serif; font-size: 2rem; margin-bottom: 3rem; text-align: center;">Experiência Profissional</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>Senior Developer</h3>
+                            <div class="date">2023 - Presente</div>
+                            <p>Liderando projetos de grande escala, mentorando outros desenvolvedores e arquitetando soluções escaláveis para clientes Fortune 500.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>Full Stack Developer</h3>
+                            <div class="date">2021 - 2023</div>
+                            <p>Desenvolvendo aplicações completas usando React, Node.js e banco de dados relacionais. Responsável por 15+ projetos de sucesso.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-content">
+                            <h3>Junior Developer</h3>
+                            <div class="date">2019 - 2021</div>
+                            <p>Iniciando carreira desenvolvendo frontends com HTML, CSS e JavaScript. Aprendendo as melhores práticas e padrões de código.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HABILIDADES DETALHADAS -->
+        <section style="padding: 3rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+            <div class="container">
+                <h2 style="font-family: 'Syne', sans-serif; font-size: 2rem; margin-bottom: 3rem; text-align: center;">Competências Profissionais</h2>
+                
+                <div class="experience-section">
+                    <div class="experience-card">
+                        <h3>Frontend</h3>
+                        <ul>
+                            <li>React.js & Next.js</li>
+                            <li>Vue.js & Nuxt</li>
+                            <li>TypeScript</li>
+                            <li>Tailwind CSS & SCSS</li>
+                            <li>Redux & Context API</li>
+                            <li>Testing (Jest, React Testing Library)</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-card">
+                        <h3>Backend</h3>
+                        <ul>
+                            <li>Node.js & Express</li>
+                            <li>PHP & Laravel</li>
+                            <li>REST & GraphQL APIs</li>
+                            <li>Autenticação & Autorização</li>
+                            <li>Payment Integration</li>
+                            <li>Email Services</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-card">
+                        <h3>Database & DevOps</h3>
+                        <ul>
+                            <li>MySQL & PostgreSQL</li>
+                            <li>MongoDB</li>
+                            <li>Firebase</li>
+                            <li>Docker & Kubernetes</li>
+                            <li>AWS & Google Cloud</li>
+                            <li>CI/CD Pipelines</li>
+                        </ul>
+                    </div>
+
+                    <div class="experience-card">
+                        <h3>Ferramentas & Metodologias</h3>
+                        <ul>
+                            <li>Git & GitHub</li>
+                            <li>Jira & Trello</li>
+                            <li>Figma & Adobe XD</li>
+                            <li>Agile/Scrum</li>
+                            <li>Code Review</li>
+                            <li>Performance Optimization</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CERTIFICAÇÕES -->
+        <section style="padding: 3rem 0;">
+            <div class="container">
+                <h2 style="font-family: 'Syne', sans-serif; font-size: 2rem; margin-bottom: 3rem; text-align: center;">Certificações & Cursos</h2>
+                <div class="experience-section">
+                    <div class="experience-card">
+                        <h3>✓ Certified AWS Developer</h3>
+                        <p style="color: var(--text2); margin-bottom: 0.5rem;">Amazon Web Services - 2023</p>
+                        <p style="color: var(--text3); font-size: 0.9rem;">Profissionalismo em desenvolvimento e arquitetura AWS</p>
+                    </div>
+
+                    <div class="experience-card">
+                        <h3>✓ Full Stack Master</h3>
+                        <p style="color: var(--text2); margin-bottom: 0.5rem;">Udemy - 2022</p>
+                        <p style="color: var(--text3); font-size: 0.9rem;">Certificação em desenvolvimento Full Stack completo</p>
+                    </div>
+
+                    <div class="experience-card">
+                        <h3>✓ React Advanced</h3>
+                        <p style="color: var(--text2); margin-bottom: 0.5rem;">Frontend Masters - 2021</p>
+                        <p style="color: var(--text3); font-size: 0.9rem;">Técnicas avançadas em React.js e performance</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-top: 3rem;">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>DevStack</h4>
+                    <p>Desenvolvedor Full Stack | Curitiba, BR</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./index.html#projects">Projetos</a></li>
+                        <li><a href="#">Sobre</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="GitHub">GitHub</a>
+                        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+                        <a href="#" aria-label="Twitter">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Dev Full Stack. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="./js/main.js"></script>
+    <script src="./js/animations.js"></script>
+</body>
+</html>

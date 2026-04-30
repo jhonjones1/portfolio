@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Veja todos os projetos realizados">
+    <title>Projetos — Dev Full Stack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <style>
+        .filter-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: 0.6rem 1.2rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            color: var(--text2);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .projects-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card-large {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--rl);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card-large:hover {
+            border-color: var(--accent3);
+            background: var(--surface2);
+            transform: translateY(-6px);
+            box-shadow: 0 20px 40px rgba(108, 99, 255, 0.1);
+        }
+
+        .project-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent3) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .project-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .project-description {
+            color: var(--text2);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            flex-grow: 1;
+            line-height: 1.6;
+        }
+
+        .project-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .project-date {
+            color: var(--text3);
+            font-size: 0.8rem;
+        }
+
+        .project-status {
+            padding: 0.3rem 0.8rem;
+            background: rgba(52, 211, 153, 0.1);
+            color: var(--green);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .tag {
+            padding: 0.4rem 0.8rem;
+            background: rgba(108, 99, 255, 0.1);
+            color: var(--accent2);
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .project-links {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .project-links a {
+            flex: 1;
+            padding: 0.6rem 1rem;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--r);
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 1px solid var(--accent);
+        }
+
+        .project-links a:hover {
+            background: transparent;
+            color: var(--accent);
+        }
+
+        .project-links a.secondary {
+            background: transparent;
+            color: var(--accent3);
+            border-color: var(--accent3);
+        }
+
+        .project-links a.secondary:hover {
+            background: var(--accent3);
+            color: white;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text2);
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVEGAÇÃO -->
+    <nav class="navbar">
+        <a href="../index.html" class="nav-logo">DevStack</a>
+        <ul class="nav-links">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#projects" class="active">Projetos</a></li>
+            <li><a href="../index.html#about">Sobre</a></li>
+            <li><a href="../about.html">Experiência</a></li>
+            <li><a href="../contact.html" class="btn-primary">Contato</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main style="padding-top: 5rem;">
+        <section style="padding: 3rem 0;">
+            <div class="container">
+                <h1 style="font-family: 'Syne', sans-serif; font-size: 2.5rem; margin-bottom: 1rem;">Todos os Projetos</h1>
+                <p style="color: var(--text2); font-size: 1.05rem; margin-bottom: 2.5rem;">
+                    Uma coleção de projetos que desenvolvemos ao longo dos anos, desde websites até aplicações completas.
+                </p>
+
+                <!-- FILTROS -->
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">Todos</button>
+                    <button class="filter-btn" data-filter="frontend">Frontend</button>
+                    <button class="filter-btn" data-filter="backend">Backend</button>
+                    <button class="filter-btn" data-filter="fullstack">Full Stack</button>
+                </div>
+
+                <!-- PROJETOS -->
+                <div class="projects-container" id="projectsContainer">
+                    <!-- Será preenchido por JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-top: 3rem;">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>DevStack</h4>
+                    <p>Desenvolvedor Full Stack | Curitiba, BR</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../index.html#projects">Projetos</a></li>
+                        <li><a href="../about.html">Sobre</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="GitHub">GitHub</a>
+                        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+                        <a href="#" aria-label="Twitter">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Dev Full Stack. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dados dos projetos
+        const projects = [
+            {
+                title: 'E-commerce Platform',
+                category: 'fullstack',
+                description: 'Plataforma de e-commerce completa com React, Node.js e MongoDB. Integração com Stripe para pagamentos.',
+                tags: ['React', 'Node.js', 'MongoDB', 'Stripe'],
+                date: '2024',
+                status: 'Ativo',
+                emoji: '🛍️',
+                links: {
+                    live: '#',
+                    github: '#'
+                }
+            },
+            {
+                title: 'Task Management App',
+                category: 'fullstack',
+                description: 'Aplicativo de gerenciamento de tarefas em tempo real com Socket.io e autenticação JWT.',
+                tags: ['React', 'Express', 'Socket.io', 'PostgreSQL'],
+                date: '2023',
+                status: 'Ativo',
+                emoji: '✅',
+                links: {
+                    live: '#',
+                    github: '#'
+                }
+            },
+            {
+                title: 'Analytics Dashboard',
+                category: 'frontend',
+                description: 'Dashboard interativo com gráficos, análise de dados em tempo real e exportação de relatórios.',
+                tags: ['React', 'Chart.js', 'API REST', 'MySQL'],
+                date: '2023',
+                status: 'Ativo',
+                emoji: '📊',
+                links: {
+                    live: '#',
+                    github: '#'
+                }
+            },
+            {
+                title: 'Social Media App',
+                category: 'fullstack',
+                description: 'Rede social com feed, comentários, likes e sistema de notificações em tempo real.',
+                tags: ['React', 'Firebase', 'Node.js', 'WebSocket'],
+                date: '2023',
+                status: 'Ativo',
+                emoji: '👥',
+                links: {
+                    live: '#',
+                    github: '#'
+                }
+            },
+            {
+                title: 'CRM System',
+                category: 'backend',
+                description: 'Sistema de CRM para gestão de clientes, vendas e pipeline. API REST completa com autenticação.',
+                tags: ['Node.js', 'TypeScript', 'PostgreSQL', 'Express'],
+                date: '2022',
+                status: 'Ativo',
+                emoji: '💼',
+                links: {
+                    live: '#',
+                    github: '#'
+                }
+            },
+            {
+                title: 'Blog Platform',
+                category: 'fullstack',
+                description: 'Plataforma de blog com editor rico, sistema de comentários e análise de visualizações.',
+                tags: ['Next.js', 'Prisma', 'PostgreSQL', 'Vercel'],
+                date: '2022',
+                status: 'Ativo',
+                emoji: '📝',
+                links: {
+                    live: '#',
+                    github: '#'
+                }
+            },
+            {
+                title: 'Weather App',
+                category: 'frontend',
+                description: 'Aplicativo de previsão do tempo com integração à API OpenWeather e mapas interativos.',
+                tags: ['React', 'API Integration', 'Tailwind CSS'],
+                date: '2022',
+                status: 'Ativo',
+                emoji: '🌤️',
+                links: {
+                    live: '#',
+                    github: '#'
+                }
+            },
+            {
+                title: 'Music Streaming',
+                category: 'fullstack',
+                description: 'Plataforma de streaming de música com reprodutor personalizado e playlist de usuários.',
+                tags: ['React', 'Node.js', 'MongoDB', 'Socket.io'],
+                date: '2021',
+                status: 'Ativo',
+                emoji: '🎵',
+                links: {
+                    live: '#',
+                    github: '#'
+                }
+            },
+            {
+                title: 'API Gateway',
+                category: 'backend',
+                description: 'Gateway de API robusta para gerenciar requisições, autenticação e rate limiting.',
+                tags: ['Express', 'Redis', 'JWT', 'Docker'],
+                date: '2021',
+                status: 'Ativo',
+                emoji: '🌐',
+                links: {
+                    live: '#',
+                    github: '#'
+                }
+            }
+        ];
+
+        // Renderizar projetos
+        function renderProjects(filter = 'all') {
+            const container = document.getElementById('projectsContainer');
+            container.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? projects 
+                : projects.filter(p => p.category === filter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="grid-column: 1 / -1;">
+                        <h3>Nenhum projeto encontrado</h3>
+                        <p>Tente outro filtro</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach((project, index) => {
+                const card = document.createElement('div');
+                card.className = 'project-card-large';
+                card.style.animation = `fadeInUp 0.6s ease-out ${index * 0.1}s both`;
+                card.innerHTML = `
+                    <div class="project-image">${project.emoji}</div>
+                    <div class="project-body">
+                        <h3 class="project-title">${project.title}</h3>
+                        <p class="project-description">${project.description}</p>
+                        <div class="project-meta">
+                            <span class="project-date">${project.date}</span>
+                            <span class="project-status">${project.status}</span>
+                        </div>
+                        <div class="project-tags">
+                            ${project.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
+                        </div>
+                        <div class="project-links">
+                            <a href="${project.links.live}">Ver Projeto</a>
+                            <a href="${project.links.github}" class="secondary">GitHub</a>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProjects();
+
+            // Filtros
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderProjects(btn.dataset.filter);
+                });
+            });
+
+            // Menu mobile
+            const hamburger = document.querySelector('.hamburger');
+            const navLinks = document.querySelector('.nav-links');
+
+            if (hamburger) {
+                hamburger.addEventListener('click', () => {
+                    hamburger.classList.toggle('active');
+                    navLinks.classList.toggle('active');
+                });
+            }
+        });
+    </script>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/animations.js"></script>
+</body>
+</html>

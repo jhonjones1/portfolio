@@ -1,0 +1,22 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "Portfólio profissional de Dev Full Stack",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server",
+    "build": "echo 'Este é um projeto estático'",
+    "dev": "npx live-server"
+  },
+  "keywords": [
+    "portfolio",
+    "developer",
+    "fullstack",
+    "web"
+  ],
+  "author": "Seu Nome",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}

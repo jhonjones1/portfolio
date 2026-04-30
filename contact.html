@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Entre em contato comigo para discussões sobre projetos e oportunidades">
+    <title>Contato — Dev Full Stack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/responsive.css">
+    <style>
+        /* Estilos específicos da página de contato */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+            margin-top: 2rem;
+        }
+
+        .contact-form {
+            background: var(--surface);
+            padding: 2.5rem;
+            border-radius: var(--rl);
+            border: 1px solid var(--border);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            color: var(--text);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent3);
+            background: var(--bg);
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .form-actions button {
+            flex: 1;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-card {
+            background: var(--surface);
+            padding: 2rem;
+            border-radius: var(--rl);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .info-card:hover {
+            border-color: var(--accent3);
+            background: var(--surface2);
+        }
+
+        .info-card h3 {
+            color: var(--accent2);
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .info-card p {
+            color: var(--text2);
+            line-height: 1.6;
+        }
+
+        .info-card a {
+            color: var(--accent3);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .info-card a:hover {
+            color: var(--accent2);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(108, 99, 255, 0.1);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            color: var(--accent2);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .form-success {
+            display: none;
+            background: rgba(52, 211, 153, 0.1);
+            border: 1px solid var(--green);
+            border-radius: var(--r);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            color: var(--green);
+        }
+
+        .form-success.show {
+            display: block;
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        .response-time {
+            background: rgba(108, 99, 255, 0.05);
+            border-left: 3px solid var(--accent);
+            padding: 1rem;
+            border-radius: var(--r);
+            margin-top: 1.5rem;
+        }
+
+        .response-time h4 {
+            color: var(--accent);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .response-time p {
+            color: var(--text2);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVEGAÇÃO -->
+    <nav class="navbar">
+        <a href="./index.html" class="nav-logo">DevStack</a>
+        <ul class="nav-links">
+            <li><a href="./index.html">Home</a></li>
+            <li><a href="./index.html#projects">Projetos</a></li>
+            <li><a href="./index.html#about">Sobre</a></li>
+            <li><a href="./about.html">Experiência</a></li>
+            <li><a href="#" class="active">Contato</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main style="padding-top: 5rem;">
+        <section style="padding: 3rem 0;">
+            <div class="container">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h1 style="font-family: 'Syne', sans-serif; font-size: 2.5rem; margin-bottom: 1rem;">Vamos Conversar?</h1>
+                    <p style="color: var(--text2); font-size: 1.1rem; max-width: 600px; margin: 0 auto;">
+                        Estou aberto a novas oportunidades, colaborações e discussões sobre projetos. Entre em contato comigo!
+                    </p>
+                </div>
+
+                <div class="contact-wrapper">
+                    <!-- FORMULÁRIO -->
+                    <div class="contact-form">
+                        <form name="contact" id="contactForm">
+                            <div class="form-success" id="successMessage">
+                                ✓ Mensagem enviada com sucesso! Responderei em breve.
+                            </div>
+
+                            <div class="form-group">
+                                <label for="name">Seu Nome *</label>
+                                <input type="text" id="name" name="name" required placeholder="João Silva">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required placeholder="seu.email@example.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="subject">Assunto *</label>
+                                <input type="text" id="subject" name="subject" required placeholder="Qual é o assunto?">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="company">Empresa</label>
+                                <input type="text" id="company" name="company" placeholder="Nome da sua empresa">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="message">Mensagem *</label>
+                                <textarea id="message" name="message" required placeholder="Conte-me sobre seu projeto..."></textarea>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">Enviar Mensagem</button>
+                                <button type="reset" class="btn btn-secondary">Limpar</button>
+                            </div>
+
+                            <div class="response-time">
+                                <h4>⏱️ Tempo de Resposta</h4>
+                                <p>Geralmente respondo dentro de 24 horas</p>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- INFORMAÇÕES DE CONTATO -->
+                    <div class="contact-info">
+                        <div class="info-card">
+                            <h3>📧 Email</h3>
+                            <p>
+                                <a href="mailto:jaopedroferreira302@gmail.com">jaopedroferreira302@gmail.com</a>
+                            </p>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Para assuntos urgentes, prefiro email.</p>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>📱 Telefone</h3>
+                            <p>
+                                <a href="tel:+5541996775804">(41) 99677-5804</a>
+                            </p>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">WhatsApp disponível para consultas rápidas.</p>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>📍 Localização</h3>
+                            <p>Curitiba, Paraná<br>Brasil</p>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Aberto a trabalho remoto e híbrido.</p>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>🔗 Redes Sociais</h3>
+                            <p>Conecte-se comigo em:</p>
+                            <div class="social-icons">
+                                <a href="#" class="social-icon" title="GitHub">GH</a>
+                                <a href="https://www.linkedin.com/in/joão-pedro-ferreira-oliveira-b5548a2b9" class="social-icon" title="LinkedIn">in</a>
+                                <a href="#" class="social-icon" title="Twitter">𝕏</a>
+                                <a href="#" class="social-icon" title="Instagram">IG</a>
+                            </div>
+                        </div>
+
+                        <div class="info-card">
+                            <h3>⚡ Disponibilidade</h3>
+                            <p>Atualmente estou aceito novos projetos e colaborações.</p>
+                            <p style="font-size: 0.9rem; margin-top: 0.5rem;">Também disponível para mentoria e consultoria.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer" style="margin-top: 3rem;">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>DevStack</h4>
+                    <p>Desenvolvedor Full Stack | Curitiba, BR</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="./index.html">Home</a></li>
+                        <li><a href="./index.html#projects">Projetos</a></li>
+                        <li><a href="./about.html">Sobre</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Redes Sociais</h4>
+                    <div class="social-links">
+                        <a href="#" aria-label="GitHub">GitHub</a>
+                        <a href="https://www.linkedin.com/in/joão-pedro-ferreira-oliveira-b5548a2b9" aria-label="LinkedIn">LinkedIn</a>
+                        <a href="#" aria-label="Twitter">Twitter</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Dev Full Stack. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simular envio de formulário
+        const form = document.getElementById('contactForm');
+        const successMessage = document.getElementById('successMessage');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Simular envio
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Enviando...';
+            submitBtn.disabled = true;
+
+            setTimeout(() => {
+                successMessage.classList.add('show');
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                form.reset();
+
+                // Esconder mensagem após 4 segundos
+                setTimeout(() => {
+                    successMessage.classList.remove('show');
+                }, 4000);
+            }, 1000);
+        });
+    </script>
+
+    <script src="./js/main.js"></script>
+    <script src="./js/animations.js"></script>
+</body>
+</html>
